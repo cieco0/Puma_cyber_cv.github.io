@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta
     name="description"
-    content="CV en ligne de Jimmy Puma, profil cybersécurité orienté SOC junior, certifié BTL1, analyse défensive, triage et investigation."
+    content="CV en ligne de Jimmy Puma, profil cybersécurité orienté SOC junior, certifié BTL1 et PJPT, analyse défensive, triage et investigation."
   >
   <title>Jimmy Puma | Blue SOC CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +136,7 @@
       gap: 10px;
       justify-items: center;
       padding: 24px 32px;
-      opacity: 0.18;
+      opacity: 0.075;
       transform: translateY(-18px);
     }
 
@@ -187,7 +187,7 @@
       right: auto;
       width: calc(100vw - 20px);
       max-width: none;
-      opacity: 0.5;
+      opacity: 0.16;
       background: linear-gradient(180deg, rgba(10, 17, 13, 0.7), rgba(8, 12, 10, 0.62));
       border-color: rgba(var(--accent-rgb), 0.14);
       border-radius: 26px;
@@ -258,6 +258,7 @@
         0 0 0 1px rgba(var(--accent-rgb), 0.05);
       backdrop-filter: blur(18px);
       pointer-events: none;
+      opacity: 0.68;
     }
 
     .taskbar-start,
@@ -825,6 +826,14 @@
       gap: 24px;
     }
 
+    .hero-grid > *,
+    .content-grid > *,
+    .column,
+    .card,
+    .window-body {
+      min-width: 0;
+    }
+
     .hero-grid {
       grid-template-columns: 1.3fr 0.92fr;
       margin-bottom: 24px;
@@ -1074,6 +1083,19 @@
       color: #effaff;
       font-weight: 600;
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    #section-profile .hero-actions .action-link:first-child {
+      border-color: rgba(var(--accent-strong-rgb), 0.46);
+      background:
+        linear-gradient(180deg, rgba(var(--accent-strong-rgb), 0.28), rgba(var(--accent-rgb), 0.14)),
+        rgba(11, 16, 13, 0.94);
+      box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.14);
+      color: var(--query-strong);
+    }
+
+    #section-profile .hero-actions .action-link:not(:first-child) {
+      background: rgba(11, 16, 13, 0.54);
     }
 
     .action-link:hover,
@@ -1377,9 +1399,22 @@
 
     .certification-showcase {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(150px, 0.62fr) minmax(0, 1.38fr);
       gap: 16px;
       align-items: stretch;
+    }
+
+    .certification-showcase + .certification-showcase {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(var(--accent-rgb), 0.14);
+    }
+
+    .certification-showcase--latest .badge-frame {
+      border-color: rgba(var(--accent-strong-rgb), 0.3);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(var(--accent-rgb), 0.14), transparent 60%),
+        rgba(13, 18, 14, 0.78);
     }
 
     .badge-frame {
@@ -1391,7 +1426,7 @@
     }
 
     .badge-frame img {
-      width: min(100%, 210px);
+      width: min(100%, 190px);
       height: auto;
       display: block;
       filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.34));
@@ -1972,6 +2007,17 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @keyframes float {
       0%,
       100% {
@@ -2072,6 +2118,45 @@
         padding: 22px 18px 20px;
       }
 
+      .window-title,
+      .command-text,
+      .command-comment,
+      .prompt,
+      .section-title span,
+      .headline span,
+      .status-item strong,
+      .incident-card strong,
+      .incident-card p {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .terminal-command {
+        align-items: flex-start;
+      }
+
+      .terminal-command .command-text,
+      .terminal-command .command-comment {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .action-link {
+        width: 100%;
+        text-align: center;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .hero-panels,
       .incident-ribbon,
       .status-grid {
@@ -2117,20 +2202,7 @@
       }
 
       .desktop-taskbar {
-        left: 8px;
-        right: 8px;
-        bottom: 8px;
-        padding: 8px 10px;
-      }
-
-      .taskbar-start,
-      .taskbar-tray {
         display: none;
-      }
-
-      .taskbar-app {
-        padding: 7px 10px;
-        font-size: 0.72rem;
       }
 
       .chat-input-row {
@@ -2168,17 +2240,17 @@
             <span class="command-comment"># profil analyste</span>
           </div>
 
-          <div class="eyebrow">SOC analyst junior en construction &middot; BTL1 obtenue</div>
+          <div class="eyebrow">SOC analyst junior en construction &middot; BTL1 et PJPT obtenues</div>
           <h1>Jimmy Puma</h1>
 
           <div class="headline">
             <span>Stagiaire cybersécurité</span>
-            <span>IFAPME · conseiller cybersécurité</span>
+            <span>IFAPME · 2e année conseiller cybersécurité</span>
             <span>Orientation défense, triage, investigation</span>
           </div>
 
           <p class="intro">
-            En reconversion vers la cybersécurité, désormais certifié <strong>Blue Team Level 1 (BTL1)</strong>, je
+            En reconversion vers la cybersécurité, désormais certifié <strong>Blue Team Level 1 (BTL1)</strong> et <strong>Practical Junior Penetration Tester (PJPT)</strong>, je
             cherche un <strong>stage</strong> ou un <strong>emploi junior</strong> dans un environnement
             <strong>SOC / blue team</strong> afin de renforcer mes réflexes de détection, de triage et
             d'investigation sur Windows, réseau et artefacts techniques.
@@ -2186,7 +2258,7 @@
 
           <div class="hero-actions">
             <a class="action-link" href="./assets/jimmy-puma-cv-cyber.pdf" download="Jimmy_Puma_CV_Cyber.pdf">CV PDF</a>
-            <a class="action-link" href="#section-certifications">Certification BTL1</a>
+            <a class="action-link" href="#section-certifications">Certifications BTL1 + PJPT</a>
             <a class="action-link" href="https://www.linkedin.com/in/jimmy-puma-b11652378/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
 
@@ -2199,7 +2271,7 @@
             <div class="mini-panel">
               <span class="label">Certifications</span>
               <strong>BTL1 obtenue</strong>
-              <strong>PJPT en cours d'étude</strong>
+              <strong>PJPT obtenue · août 2026</strong>
             </div>
             <div class="mini-panel">
               <span class="label">Outillage pratiqué</span>
@@ -2317,7 +2389,7 @@
             </div>
             <div class="timeline">
               <div class="timeline-item">
-                <span class="period">2025 - en cours</span>
+                <span class="period">2025 - en cours · 2e année</span>
                 <h3>Conseiller cybersécurité · IFAPME</h3>
               </div>
               <div class="timeline-item">
@@ -2375,11 +2447,41 @@
           <div class="window-body">
             <div class="terminal-command">
               <span class="prompt">PS C:\SOC&gt;</span>
-              <span class="command-text">Get-ChildItem .\certifications\BTL1\</span>
+              <span class="command-text">Get-ChildItem .\certifications\</span>
             </div>
             <div class="section-title">
-              <h2>Certification</h2>
-              <span>Badge et diplôme</span>
+              <h2>Certifications</h2>
+              <span>BTL1 et PJPT vérifiées</span>
+            </div>
+
+            <div class="certification-showcase certification-showcase--latest">
+              <div class="case-card badge-frame">
+                <img src="./assets/pjpt-badge.png" alt="Badge Practical Junior Penetration Tester" />
+              </div>
+
+              <div class="stack-item certification-copy">
+                <span class="period">31 août 2026 · dernière certification</span>
+                <h3>Practical Junior Penetration Tester (PJPT)</h3>
+                <p>
+                  Certification TCM Security obtenue, attestant de la réussite de la Practical Junior Penetration Tester.
+                </p>
+
+                <div class="certification-meta">
+                  <div class="mini-panel">
+                    <span class="label">Statut</span>
+                    <strong>Certification obtenue</strong>
+                  </div>
+                  <div class="mini-panel">
+                    <span class="label">Preuves</span>
+                    <strong>Badge PNG et certificat PDF</strong>
+                  </div>
+                </div>
+
+                <div class="hero-actions certification-actions">
+                  <a class="action-link" href="./assets/pjpt-badge.png" target="_blank" rel="noreferrer">Voir le badge</a>
+                  <a class="action-link" href="./assets/pjpt-certification.pdf" target="_blank" rel="noreferrer">Ouvrir le certificat</a>
+                </div>
+              </div>
             </div>
 
             <div class="certification-showcase">
@@ -2442,7 +2544,7 @@
               <div class="stack-item">
                 <strong>Labs et pratique défensive</strong>
                 <p>
-                  Certification BTL1 obtenue, complétée par des labs BTLO orientés logs Windows, triage et IOC. Analyse
+                  Certifications BTL1 et PJPT obtenues, complétées par des labs BTLO orientés logs Windows, triage et IOC. Analyse
                   réseau avec Wireshark. Usage de Splunk pour la corrélation. Pratique d'Autopsy et de DeepBlueCLI dans
                   une logique DFIR débutante mais structurée.
                 </p>
@@ -2461,6 +2563,7 @@
                   <span class="pill">Kali Linux</span>
                   <span class="pill">Nmap</span>
                   <span class="pill">Metasploit</span>
+                  <span class="pill">PJPT</span>
                 </div>
               </div>
 
@@ -2599,6 +2702,31 @@
           selector: "#section-certifications"
         },
         {
+          id: "pjpt-cert",
+          title: "Certification PJPT",
+          summary: "Practical Junior Penetration Tester obtenue en août 2026. Le badge et le certificat PDF sont disponibles dans la rubrique certification.",
+          keywords: ["pjpt", "practical junior penetration tester", "tcm", "certificat", "certification", "pentest", "penetration testing"],
+          selector: "#section-certifications"
+        },
+        {
+          id: "pjpt-badge",
+          title: "Badge PJPT",
+          summary: "Le badge Practical Junior Penetration Tester est consultable dans la rubrique certification.",
+          keywords: ["pjpt", "badge", "tcm", "logo", "image"],
+          href: "./assets/pjpt-badge.png",
+          linkLabel: "Voir le badge PJPT",
+          selector: "#section-certifications"
+        },
+        {
+          id: "pjpt-certificate",
+          title: "Certificat PJPT",
+          summary: "Le certificat Practical Junior Penetration Tester est disponible en PDF.",
+          keywords: ["pjpt", "certificat", "certificate", "pdf", "tcm", "pentest"],
+          href: "./assets/pjpt-certification.pdf",
+          linkLabel: "Ouvrir le certificat PJPT",
+          selector: "#section-certifications"
+        },
+        {
           title: "LinkedIn",
           summary: "Lien direct vers le profil LinkedIn de Jimmy Puma.",
           keywords: ["linkedin", "profil", "réseau", "reseau"],
@@ -2626,7 +2754,7 @@
         },
         {
           title: "Formation IFAPME",
-          summary: "Formation en cybersécurité avec intérêt pour la détection, l'analyse, l'investigation et la lecture d'artefacts.",
+          summary: "Formation de conseiller cybersécurité à l'IFAPME, actuellement en 2e année, avec intérêt pour la détection, l'analyse, l'investigation et la lecture d'artefacts.",
           keywords: ["ifapme", "formation", "études", "etudes", "cybersécurité", "cybersecurite"],
           selector: "#section-education"
         },
@@ -3129,24 +3257,24 @@
         chatChips: capture(nodes.chatChips),
         chatPlaceholder: nodes.chatInput ? nodes.chatInput.getAttribute("placeholder") || "" : "",
         chatSend: nodes.chatSend ? nodes.chatSend.textContent || "" : "",
-        chatWelcome: "Bonjour, je suis l'assistant local du CV. Je peux aider sur le <strong>profil</strong>, le <strong>CV PDF</strong>, la <strong>BTL1</strong>, les <strong>outils SOC</strong>, l'<strong>orientation d&eacute;fensive</strong>, la <strong>disponibilit&eacute;</strong>, l'<strong>adresse</strong>, le <strong>t&eacute;l&eacute;phone</strong>, l'<strong>email</strong> et le <strong>contact</strong>.",
+        chatWelcome: "Bonjour, je suis l'assistant local du CV. Je peux aider sur le <strong>profil</strong>, le <strong>CV PDF</strong>, les certifications <strong>BTL1</strong> et <strong>PJPT</strong>, les <strong>outils SOC</strong>, l'<strong>orientation d&eacute;fensive</strong>, la <strong>disponibilit&eacute;</strong>, l'<strong>adresse</strong>, le <strong>t&eacute;l&eacute;phone</strong>, l'<strong>email</strong> et le <strong>contact</strong>.",
         toggleLabel: "English"
       };
 
       const en = {
         title: "Jimmy Puma | Blue SOC CV",
-        description: "Online resume of Jimmy Puma, a cybersecurity profile focused on junior SOC work, BTL1-certified defensive analysis, triage, and investigation.",
+        description: "Online resume of Jimmy Puma, a cybersecurity profile focused on junior SOC work, BTL1 and PJPT certified, defensive analysis, triage, and investigation.",
         commandComments: ["# analyst profile", "# Windows blue-team visual"],
-        eyebrow: "Junior SOC Analyst In Progress &middot; BTL1 Certified",
-        headline: ["Cybersecurity Trainee", "IFAPME &middot; Cybersecurity Advisor Track", "Defense, Triage, And Investigation Focus"],
-        intro: "Transitioning into cybersecurity, now certified <strong>Blue Team Level 1 (BTL1)</strong>, I am looking for an <strong>internship</strong> or a <strong>junior role</strong> in a <strong>SOC / blue team</strong> environment to sharpen my detection, triage, and investigation reflexes across Windows, network activity, and technical artefacts.",
-        actionLinks: ["Resume PDF", "BTL1 Certification", "LinkedIn"],
+        eyebrow: "Junior SOC Analyst In Progress &middot; BTL1 And PJPT Certified",
+        headline: ["Cybersecurity Trainee", "IFAPME &middot; Year 2 Cybersecurity Advisor Track", "Defense, Triage, And Investigation Focus"],
+        intro: "Transitioning into cybersecurity, now certified <strong>Blue Team Level 1 (BTL1)</strong> and <strong>Practical Junior Penetration Tester (PJPT)</strong>, I am looking for an <strong>internship</strong> or a <strong>junior role</strong> in a <strong>SOC / blue team</strong> environment to sharpen my detection, triage, and investigation reflexes across Windows, network activity, and technical artefacts.",
+        actionLinks: ["Resume PDF", "BTL1 + PJPT Certifications", "LinkedIn"],
         miniLabels: ["Availability", "Certifications", "Tools Practiced", "Mindset"],
         miniValues: [
           "Job: immediate availability",
           "Internship 2026/2027: from December",
           "BTL1 achieved",
-          "PJPT currently under study",
+          "PJPT achieved - August 2026",
           "Event Viewer, Splunk, Wireshark",
           "Autopsy, DeepBlueCLI, Sysmon",
           "Level 1 triage, log analysis, documentation"
@@ -3165,12 +3293,12 @@
           "Event Viewer, Sysmon, triage, and initial investigation",
           "Structured note-taking and clear reporting"
         ],
-        sectionTitles: ["Experience", "Education", "Local Assistant", "Certification", "Skills", "Contact"],
+        sectionTitles: ["Experience", "Education", "Local Assistant", "Certifications", "Skills", "Contact"],
         sectionSubtitles: [
           "Transferable skills for SOC work",
           "Learning progression",
           "Quick questions about the profile",
-          "Badge and diploma",
+          "BTL1 and PJPT credentials",
           "Technique, method, and mindset",
           "Available for opportunities"
         ],
@@ -3179,21 +3307,22 @@
         experienceBodies: [
           "Long-term experience in a demanding industrial environment with sustained pace, strict standards, and a constant need for focus. This background now supports my move toward a role where reliability, discipline, and consistency matter every day."
         ],
-        educationPeriods: ["2025 - ongoing", "2016 - 2019", "2014"],
+        educationPeriods: ["2025 - ongoing · Year 2", "2016 - 2019", "2014"],
         educationTitles: [
           "Cybersecurity Advisor Track &middot; IFAPME",
           "Web Design &middot; Condorcet Saint-Ghislain",
           "Secondary Diploma &middot; Foreign Languages Option"
         ],
         educationBodies: [],
-        certificationPeriods: ["2026"],
-        certificationTitles: ["Blue Team Level 1 (BTL1)"],
+        certificationPeriods: ["August 31, 2026 · Latest certification", "2026"],
+        certificationTitles: ["Practical Junior Penetration Tester (PJPT)", "Blue Team Level 1 (BTL1)"],
         certificationBodies: [
+          "TCM Security certification achieved, confirming the successful completion of the Practical Junior Penetration Tester certification.",
           "Defensive certification achieved, focused on investigation, triage, network analysis, Windows logs, timeline building, and actionable reporting."
         ],
-        certificationMetaLabels: ["Status", "Evidence"],
-        certificationMetaValues: ["Certification achieved", "PNG badge and PDF diploma"],
-        certificationLinks: ["View badge", "Open diploma"],
+        certificationMetaLabels: ["Status", "Evidence", "Status", "Evidence"],
+        certificationMetaValues: ["Certification achieved", "PNG badge and PDF certificate", "Certification achieved", "PNG badge and PDF diploma"],
+        certificationLinks: ["View badge", "Open certificate", "View badge", "Open diploma"],
         stackTitles: [
           "Technical Knowledge",
           "Labs And Defensive Practice",
@@ -3204,10 +3333,10 @@
         ],
         stackBodies: [
           "Networking basics, common protocols and services, Windows / Linux fundamentals, log awareness, and a strong interest in monitoring, investigation, and security-testing environments.",
-          "BTL1 certification earned, complemented by BTLO labs focused on Windows logs, triage, and IOC work. Network analysis with Wireshark. Use of Splunk for correlation. Practice with Autopsy and DeepBlueCLI in a structured DFIR learning approach."
+          "BTL1 and PJPT certifications earned, complemented by BTLO labs focused on Windows logs, triage, and IOC work. Network analysis with Wireshark. Use of Splunk for correlation. Practice with Autopsy and DeepBlueCLI in a structured DFIR learning approach."
         ],
         skillPills: [
-          "Event Viewer", "Splunk", "Wireshark", "Autopsy", "DeepBlueCLI", "Sysmon", "VirusTotal", "Kali Linux", "Nmap", "Metasploit",
+          "Event Viewer", "Splunk", "Wireshark", "Autopsy", "DeepBlueCLI", "Sysmon", "VirusTotal", "Kali Linux", "Nmap", "Metasploit", "PJPT",
           "Log Analysis", "Level 1 Alert Triage", "IOC Identification", "Initial Correlation", "Traffic Analysis", "Windows / Linux Investigation", "Technical Documentation", "Incident Note Taking",
           "Rigor", "Focus", "Consistency", "Motivation",
           "French", "English", "Italian", "Driver's License B", "OSINT", "General IT"
@@ -3217,7 +3346,7 @@
         chatChips: ["Who are you?", "What is your address?", "Where is the resume PDF?", "Which SOC tools do you use?", "What is your focus?", "Availability"],
         chatPlaceholder: "Ask a question...",
         chatSend: "Send",
-        chatWelcome: "Hello, I am the CV assistant. I can help with the <strong>profile</strong>, the <strong>resume PDF</strong>, the <strong>BTL1 certification</strong>, <strong>SOC tools</strong>, the <strong>defensive focus</strong>, <strong>availability</strong>, the <strong>address</strong>, the <strong>phone number</strong>, the <strong>email</strong>, and <strong>contact details</strong>.",
+        chatWelcome: "Hello, I am the CV assistant. I can help with the <strong>profile</strong>, the <strong>resume PDF</strong>, the <strong>BTL1</strong> and <strong>PJPT certifications</strong>, <strong>SOC tools</strong>, the <strong>defensive focus</strong>, <strong>availability</strong>, the <strong>address</strong>, the <strong>phone number</strong>, the <strong>email</strong>, and <strong>contact details</strong>.",
         toggleLabel: "Fran&ccedil;ais"
       };
 
